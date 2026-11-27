@@ -610,7 +610,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     </select>
                 </div>
                 <h1 data-i18n="title">GeoRoots KML</h1>
-                <p data-i18n="subtitle">Convert KML files to GeoJSON for EU Deforestation Regulation compliance</p>
+                <p data-i18n="subtitle">Convert KML and KMZ files to GeoJSON for EU Deforestation Regulation compliance</p>
                 <p data-i18n="privacy" class="small-print">Your file and any of its content is only processed locally in your browser and none of your information is sent to GeoRoots or anyone else.</p>
                 <p data-i18n="license" class="small-print">This software is free, released under GPLv3 open source license, see source code for full disclaimer.</p>
                 <p class="small-print"><span data-i18n="downloadLatest">Download latest version and other tools at</span> <a href="https://georoots.eu/">https://georoots.eu/</a></p>
@@ -628,11 +628,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     <path d="M12,12L16,16H13.5V19H10.5V16H8L12,12Z"/>
                                 </svg>
                             </div>
-                            <div class="upload-text" data-i18n="dropFile">Drag and drop your KML file here</div>
+                            <div class="upload-text" data-i18n="dropFile">Drag and drop your KML or KMZ file here</div>
                             <div style="margin: 20px 0; color: #94a3b8;" data-i18n="orText">or</div>
-                            <button class="upload-btn" data-i18n="selectFile">Select KML File</button>
+                            <button class="upload-btn" data-i18n="selectFile">Select KML or KMZ File</button>
                         </div>
-                        <input type="file" id="fileInput" class="file-input" accept=".kml" />
+                        <input type="file" id="fileInput" class="file-input" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" />
                     </div>
 
                     <!-- Processing View -->
@@ -686,13 +686,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         let translations = {
             en: {
                 title: "GeoRoots KML",
-                subtitle: "Convert KML files to GeoJSON for EU Deforestation Regulation compliance",
+                subtitle: "Convert KML and KMZ files to GeoJSON for EU Deforestation Regulation compliance",
                 privacy: "Your file and any of its content is only processed locally in your browser and none of your information is sent to GeoRoots or anyone else.",
                 license: "This software is free, released under GPLv3 open source license, see source code for full disclaimer.",
                 downloadLatest: "Download latest version and other tools at",
-                dropFile: "Drag and drop your KML file here",
+                dropFile: "Drag and drop your KML or KMZ file here",
                 orText: "or",
-                selectFile: "Select KML File",
+                selectFile: "Select KML or KMZ File",
                 globalSettings: "Global Settings",
                 countryCodeLabel: "Country Code (2 letters, optional)",
                 countryCodePlaceholder: "e.g., BR, CO, US",
@@ -704,10 +704,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 additionalInfo: "Additional Information",
                 additionalInfoPlaceholder: "Optional (omitted if empty)",
                 areaDefaultPlaceholder: "Defaults to 1 if empty",
-                pleaseSelectValidKML: "Please select a valid KML file.",
-                errorParsingKML: "Error parsing KML file: ",
+                pleaseSelectValidKML: "Please select a valid KML or KMZ file.",
+                errorParsingKML: "Error parsing file: ",
                 invalidKMLFormat: "Invalid KML file format",
-                noValidFeaturesFound: "No valid features found in the KML file.",
+                noValidFeaturesFound: "No valid features found in the file.",
+                kmzNoKml: "The KMZ archive does not contain a KML file.",
+                kmzInvalid: "The KMZ archive is invalid or incomplete.",
+                kmzUnsupported: "This KMZ archive is encrypted or uses compression this browser cannot read.",
+                kmzTooLarge: "This KMZ archive is too large to open in the browser.",
                 unnamedFeature: "Unnamed Feature",
                 pleaseFixCountryCodeError: "Please fix the country code error. It must be 2 letters if provided.",
                 pleaseFixAreaValidationErrors: "Please fix all area validation errors before exporting.",
@@ -725,13 +729,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             },
             es: {
                 title: "GeoRoots KML",
-                subtitle: "Convierte archivos KML a GeoJSON para cumplimiento de la Regulación de Deforestación de la UE",
+                subtitle: "Convierte archivos KML y KMZ a GeoJSON para cumplimiento de la Regulación de Deforestación de la UE",
                 privacy: "Tu archivo y todo su contenido se procesa únicamente localmente en tu navegador y ninguna de tu información se envía a GeoRoots o a nadie más.",
                 license: "Este software es gratuito, liberado bajo licencia de código abierto GPLv3, ver código fuente para descargo completo de responsabilidad.",
                 downloadLatest: "Descarga la última versión y otras herramientas en",
-                dropFile: "Arrastra y suelta tu archivo KML aquí",
+                dropFile: "Arrastra y suelta tu archivo KML o KMZ aquí",
                 orText: "o",
-                selectFile: "Seleccionar Archivo KML",
+                selectFile: "Seleccionar archivo KML o KMZ",
                 globalSettings: "Configuración Global",
                 countryCodeLabel: "Código de País (2 letras, opcional)",
                 countryCodePlaceholder: "ej., BR, CO, US",
@@ -743,10 +747,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 additionalInfo: "Información Adicional",
                 additionalInfoPlaceholder: "Opcional (omitido si está vacío)",
                 areaDefaultPlaceholder: "Por defecto 1 si está vacío",
-                pleaseSelectValidKML: "Por favor selecciona un archivo KML válido.",
-                errorParsingKML: "Error al analizar archivo KML: ",
+                pleaseSelectValidKML: "Por favor selecciona un archivo KML o KMZ válido.",
+                errorParsingKML: "Error al analizar el archivo: ",
                 invalidKMLFormat: "Formato de archivo KML inválido",
-                noValidFeaturesFound: "No se encontraron características válidas en el archivo KML.",
+                noValidFeaturesFound: "No se encontraron características válidas en el archivo.",
+                kmzNoKml: "El archivo KMZ no contiene un archivo KML.",
+                kmzInvalid: "El archivo KMZ no es válido o está incompleto.",
+                kmzUnsupported: "Este archivo KMZ está cifrado o usa una compresión que el navegador no puede leer.",
+                kmzTooLarge: "Este archivo KMZ es demasiado grande para abrirlo en el navegador.",
                 unnamedFeature: "Característica Sin Nombre",
                 pleaseFixCountryCodeError: "Por favor corrige el error del código de país. Debe ser 2 letras si se proporciona.",
                 pleaseFixAreaValidationErrors: "Por favor corrige todos los errores de validación de área antes de exportar.",
@@ -764,13 +772,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             },
             pt: {
                 title: "GeoRoots KML",
-                subtitle: "Converte arquivos KML para GeoJSON para conformidade com a Regulamentação de Desflorestação da UE",
+                subtitle: "Converte arquivos KML e KMZ para GeoJSON para conformidade com a Regulamentação de Desflorestação da UE",
                 privacy: "Seu arquivo e todo seu conteúdo é processado apenas localmente no seu navegador e nenhuma de suas informações é enviada para GeoRoots ou qualquer outra pessoa.",
                 license: "Este software é gratuito, liberado sob licença de código aberto GPLv3, veja código fonte para descargo completo de responsabilidade.",
                 downloadLatest: "Baixe a versão mais recente e outras ferramentas em",
-                dropFile: "Arraste e solte seu arquivo KML aqui",
+                dropFile: "Arraste e solte seu arquivo KML ou KMZ aqui",
                 orText: "ou",
-                selectFile: "Selecionar Arquivo KML",
+                selectFile: "Selecionar arquivo KML ou KMZ",
                 globalSettings: "Configurações Globais",
                 countryCodeLabel: "Código do País (2 letras, opcional)",
                 countryCodePlaceholder: "ex., BR, CO, US",
@@ -782,10 +790,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 additionalInfo: "Informação Adicional",
                 additionalInfoPlaceholder: "Opcional (omitido se vazio)",
                 areaDefaultPlaceholder: "Padrão 1 se vazio",
-                pleaseSelectValidKML: "Por favor selecione um arquivo KML válido.",
-                errorParsingKML: "Erro ao analisar arquivo KML: ",
+                pleaseSelectValidKML: "Por favor selecione um arquivo KML ou KMZ válido.",
+                errorParsingKML: "Erro ao analisar o arquivo: ",
                 invalidKMLFormat: "Formato de arquivo KML inválido",
-                noValidFeaturesFound: "Nenhuma característica válida encontrada no arquivo KML.",
+                noValidFeaturesFound: "Nenhuma característica válida encontrada no arquivo.",
+                kmzNoKml: "O arquivo KMZ não contém um arquivo KML.",
+                kmzInvalid: "O arquivo KMZ é inválido ou está incompleto.",
+                kmzUnsupported: "Este arquivo KMZ está criptografado ou usa uma compressão que o navegador não consegue ler.",
+                kmzTooLarge: "Este arquivo KMZ é grande demais para ser aberto no navegador.",
                 unnamedFeature: "Característica Sem Nome",
                 pleaseFixCountryCodeError: "Por favor corrija o erro do código do país. Deve ser 2 letras se fornecido.",
                 pleaseFixAreaValidationErrors: "Por favor corrija todos os erros de validação de área antes de exportar.",
@@ -803,13 +815,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             },
             cs: {
                 title: "GeoRoots KML",
-                subtitle: "Převod souborů KML do GeoJSON pro soulad s nařízením EU proti odlesňování",
+                subtitle: "Převod souborů KML a KMZ do GeoJSON pro soulad s nařízením EU proti odlesňování",
                 privacy: "Váš soubor a jeho obsah jsou zpracovávány pouze lokálně ve vašem prohlížeči a žádné informace nejsou odesílány GeoRoots ani nikomu jinému.",
                 license: "Tento software je zdarma, vydaný pod open source licencí GPLv3, úplné prohlášení naleznete ve zdrojovém kódu.",
                 downloadLatest: "Stáhněte nejnovější verzi a další nástroje na",
-                dropFile: "Přetáhněte sem svůj soubor KML",
+                dropFile: "Přetáhněte sem svůj soubor KML nebo KMZ",
                 orText: "nebo",
-                selectFile: "Vybrat soubor KML",
+                selectFile: "Vybrat soubor KML nebo KMZ",
                 globalSettings: "Globální nastavení",
                 countryCodeLabel: "Kód země (2 písmena, volitelné)",
                 countryCodePlaceholder: "např. BR, CO, US",
@@ -821,10 +833,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 additionalInfo: "Dodatečné informace",
                 additionalInfoPlaceholder: "Volitelné (vynechá se, pokud je prázdné)",
                 areaDefaultPlaceholder: "Výchozí hodnota 1, pokud je prázdné",
-                pleaseSelectValidKML: "Prosím vyberte platný soubor KML.",
-                errorParsingKML: "Chyba při analýze souboru KML: ",
+                pleaseSelectValidKML: "Prosím vyberte platný soubor KML nebo KMZ.",
+                errorParsingKML: "Chyba při analýze souboru: ",
                 invalidKMLFormat: "Neplatný formát souboru KML",
-                noValidFeaturesFound: "V souboru KML nebyly nalezeny žádné platné objekty.",
+                noValidFeaturesFound: "V souboru nebyly nalezeny žádné platné objekty.",
+                kmzNoKml: "Archiv KMZ neobsahuje soubor KML.",
+                kmzInvalid: "Archiv KMZ je neplatný nebo neúplný.",
+                kmzUnsupported: "Tento archiv KMZ je šifrovaný nebo používá kompresi, kterou prohlížeč neumí přečíst.",
+                kmzTooLarge: "Tento archiv KMZ je příliš velký na to, aby ho prohlížeč otevřel.",
                 unnamedFeature: "Nepojmenovaný objekt",
                 pleaseFixCountryCodeError: "Prosím opravte chybu kódu země. Pokud je uveden, musí mít 2 písmena.",
                 pleaseFixAreaValidationErrors: "Před exportem prosím opravte všechny chyby validace plochy.",
@@ -842,13 +858,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             },
             de: {
                 title: "GeoRoots KML",
-                subtitle: "KML-Dateien für die EU-Entwaldungsverordnung in GeoJSON umwandeln",
+                subtitle: "KML- und KMZ-Dateien für die EU-Entwaldungsverordnung in GeoJSON umwandeln",
                 privacy: "Ihre Datei und deren gesamter Inhalt werden ausschließlich lokal in Ihrem Browser verarbeitet. Es werden keinerlei Daten an GeoRoots oder Dritte gesendet.",
                 license: "Diese Software ist kostenlos und unter der Open-Source-Lizenz GPLv3 veröffentlicht. Den vollständigen Haftungsausschluss finden Sie im Quellcode.",
                 downloadLatest: "Aktuelle Version und weitere Tools unter",
-                dropFile: "KML-Datei per Drag-and-drop hier ablegen",
+                dropFile: "KML- oder KMZ-Datei per Drag-and-drop hier ablegen",
                 orText: "oder",
-                selectFile: "KML-Datei auswählen",
+                selectFile: "KML- oder KMZ-Datei auswählen",
                 globalSettings: "Allgemeine Einstellungen",
                 countryCodeLabel: "Ländercode (2 Buchstaben, optional)",
                 countryCodePlaceholder: "z. B. BR, CO, US",
@@ -860,10 +876,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 additionalInfo: "Zusatzinformationen",
                 additionalInfoPlaceholder: "Optional (wird ausgelassen, wenn leer)",
                 areaDefaultPlaceholder: "Standardwert 1, wenn leer",
-                pleaseSelectValidKML: "Bitte wählen Sie eine gültige KML-Datei aus.",
-                errorParsingKML: "Fehler beim Lesen der KML-Datei: ",
+                pleaseSelectValidKML: "Bitte wählen Sie eine gültige KML- oder KMZ-Datei aus.",
+                errorParsingKML: "Fehler beim Lesen der Datei: ",
                 invalidKMLFormat: "Ungültiges KML-Dateiformat",
-                noValidFeaturesFound: "In der KML-Datei wurden keine gültigen Objekte gefunden.",
+                noValidFeaturesFound: "In der Datei wurden keine gültigen Objekte gefunden.",
+                kmzNoKml: "Das KMZ-Archiv enthält keine KML-Datei.",
+                kmzInvalid: "Das KMZ-Archiv ist ungültig oder unvollständig.",
+                kmzUnsupported: "Dieses KMZ-Archiv ist verschlüsselt oder verwendet eine Kompression, die der Browser nicht lesen kann.",
+                kmzTooLarge: "Dieses KMZ-Archiv ist zu groß, um es im Browser zu öffnen.",
                 unnamedFeature: "Unbenanntes Geo-Objekt",
                 pleaseFixCountryCodeError: "Bitte korrigieren Sie den Ländercode. Falls angegeben, muss er aus genau 2 Buchstaben bestehen.",
                 pleaseFixAreaValidationErrors: "Bitte vor dem Export alle Flächenfehler beheben.",
@@ -994,53 +1014,423 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
              });
         }
 
+        // A second drop while the first file is still unpacking must not be overwritten by the slower one.
+        let loadToken = 0;
+        const MAX_ZIP_ENTRY = 256 * 1024 * 1024;
+        // Stop reading before a multi-gigabyte drop allocates. Higher than the inflated cap because
+        // a KMZ also carries the zip framing, and often images that are never unpacked.
+        const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
+        // Raw DEFLATE tops out near 1032:1. Anything wilder is refused before the output buffer is allocated.
+        const MAX_DEFLATE_RATIO = 1500;
+
+        function kmzError(code, detail) {
+            const error = new Error(detail || code);
+            error.code = code;
+            return error;
+        }
+
+        function isAllocationError(error) {
+            if (!error) return false;
+            if (error.name === 'QuotaExceededError') return true;
+            // RangeError is also "Maximum call stack size exceeded", which is not a large file.
+            return error.name === 'RangeError' && !/call stack/i.test(error.message || '');
+        }
+
         function handleFile(file) {
-            if (!file.name.toLowerCase().endsWith('.kml')) {
-                alert(translations[document.getElementById('languageSelect').value]?.pleaseSelectValidKML || 'Please select a valid KML file.');
+            const fileName = file.name || '';
+            const lowerName = fileName.toLowerCase();
+            // A new drop replaces a read still in flight. The alert below is about this file.
+            if (!lowerName.endsWith('.kml') && !lowerName.endsWith('.kmz')) {
+                loadToken++;
+                alert(translations[document.getElementById('languageSelect').value]?.pleaseSelectValidKML || 'Please select a valid KML or KMZ file.');
+                document.getElementById('fileInput').value = '';
+                return;
+            }
+            if (file.size > MAX_ARCHIVE_BYTES) {
+                loadToken++;
+                reportFileError(kmzError('kmz-too-large'));
                 return;
             }
 
-            window.currentFileName = file.name.replace('.kml', '');
-            const reader = new FileReader();
-            reader.onload = (e) => {
+            const token = ++loadToken;
+            window.currentFileName = fileName.replace(/\.(kml|kmz)$/i, '');
+            file.arrayBuffer().then(async (buffer) => {
+                if (token !== loadToken) return;
                 try {
-                    parseKML(e.target.result);
+                    const bytes = new Uint8Array(buffer);
+                    // A mislabelled file is accepted either way: ZIP bytes are a KMZ, anything else is KML text.
+                    const texts = isZipBytes(bytes) ? await kmlTextsFromKmz(bytes) : [decodeXml(bytes)];
+                    if (token !== loadToken) return;
+                    parseKML(texts);
                 } catch (error) {
-                    const currentLang = document.getElementById('languageSelect').value;
-                    alert(translations[currentLang]?.errorParsingKML || 'Error parsing KML file: ' + error.message);
+                    if (token !== loadToken) return;
+                    reportFileError(error);
                 }
+            }).catch((error) => {
+                if (token !== loadToken) return;
+                reportFileError(error || kmzError('kmz-invalid'));
+            });
+        }
+
+        function reportFileError(error) {
+            try {
+                const lang = document.getElementById('languageSelect').value;
+                const catalog = translations[lang] || translations.en;
+                const known = {
+                    'kmz-invalid': catalog.kmzInvalid,
+                    'kmz-no-kml': catalog.kmzNoKml,
+                    'kmz-unsupported': catalog.kmzUnsupported,
+                    'kmz-too-large': catalog.kmzTooLarge
+                };
+                const detail = (error && error.code && known[error.code]) || (error && error.message) || '';
+                // Drop any half-applied result so the alert cannot sit on top of the previous file.
+                resetForm();
+                alert((catalog.errorParsingKML || 'Error parsing file: ') + detail);
+            } catch (reportError) {
+                alert((error && error.message) || 'Error parsing file');
+            }
+        }
+
+        function isZipBytes(bytes) {
+            // Local header, empty archive, or spanned-archive marker.
+            return bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b &&
+                (bytes[2] === 0x03 || bytes[2] === 0x05 || bytes[2] === 0x07) &&
+                (bytes[3] === 0x04 || bytes[3] === 0x06 || bytes[3] === 0x08);
+        }
+
+        function crc32(bytes) {
+            if (!crc32.table) {
+                const table = new Uint32Array(256);
+                for (let n = 0; n < 256; n++) {
+                    let c = n;
+                    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                    table[n] = c >>> 0;
+                }
+                crc32.table = table;
+            }
+            let c = 0xFFFFFFFF;
+            const table = crc32.table;
+            for (let i = 0; i < bytes.length; i++) c = table[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+            return (c ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function needBytes(bytes, offset, length) {
+            if (offset < 0 || length < 0 || offset + length > bytes.length) throw kmzError('kmz-invalid');
+        }
+
+        function u16(bytes, offset) {
+            return bytes[offset] | (bytes[offset + 1] << 8);
+        }
+
+        function u32(bytes, offset) {
+            return (bytes[offset] | (bytes[offset + 1] << 8) | (bytes[offset + 2] << 16) | (bytes[offset + 3] << 24)) >>> 0;
+        }
+
+        function u64(bytes, offset) {
+            const value = u32(bytes, offset) + u32(bytes, offset + 4) * 0x100000000;
+            if (!Number.isSafeInteger(value)) throw kmzError('kmz-too-large');
+            return value;
+        }
+
+        // The end-of-central-directory record sits at the end of the central directory.
+        // The same four bytes can appear inside compressed data, so a candidate also has to
+        // describe a directory that ends at or just before it. Writers that always emit ZIP64
+        // leave a ZIP64 end record (56 bytes) and locator (20 bytes) in that gap without
+        // setting the 32-bit fields to 0xFFFFFFFF. 256 leaves room for an extensible sector.
+        function findEocd(bytes) {
+            if (bytes.length < 22) return -1;
+            const start = bytes.length - 22;
+            const end = Math.max(0, bytes.length - (22 + 65535));
+            let best = -1;
+            let bestDistance = Infinity;
+            for (let i = start; i >= end; i--) {
+                if (u32(bytes, i) !== 0x06054b50) continue;
+                const commentLen = u16(bytes, i + 20);
+                const recordEnd = i + 22 + commentLen;
+                if (recordEnd > bytes.length) continue;
+                const cdSize = u32(bytes, i + 12);
+                const cdOffset = u32(bytes, i + 16);
+                const zip64Sentinel = cdOffset === 0xFFFFFFFF || cdSize === 0xFFFFFFFF;
+                if (!zip64Sentinel) {
+                    const gap = i - (cdOffset + cdSize);
+                    if (gap < 0 || gap > 256) continue;
+                }
+                const distance = bytes.length - recordEnd;
+                if (distance === 0) return i;
+                if (distance < bestDistance) {
+                    best = i;
+                    bestDistance = distance;
+                }
+            }
+            return best;
+        }
+
+        function zip64Sizes(bytes, extraStart, extraLen, compSize, uncompSize, localOffset) {
+            let cursor = extraStart;
+            const extraEnd = extraStart + extraLen;
+            while (cursor + 4 <= extraEnd) {
+                const id = u16(bytes, cursor);
+                const size = u16(bytes, cursor + 2);
+                const data = cursor + 4;
+                if (data + size > extraEnd) throw kmzError('kmz-invalid');
+                if (id === 0x0001) {
+                    let q = data;
+                    const end = data + size;
+                    if (uncompSize === 0xFFFFFFFF) {
+                        if (q + 8 > end) throw kmzError('kmz-invalid');
+                        uncompSize = u64(bytes, q);
+                        q += 8;
+                    }
+                    if (compSize === 0xFFFFFFFF) {
+                        if (q + 8 > end) throw kmzError('kmz-invalid');
+                        compSize = u64(bytes, q);
+                        q += 8;
+                    }
+                    if (localOffset === 0xFFFFFFFF) {
+                        if (q + 8 > end) throw kmzError('kmz-invalid');
+                        localOffset = u64(bytes, q);
+                    }
+                }
+                cursor = data + size;
+            }
+            return { compSize, uncompSize, localOffset };
+        }
+
+        function readCentralDirectory(bytes) {
+            const eocd = findEocd(bytes);
+            if (eocd < 0) throw kmzError('kmz-invalid');
+            needBytes(bytes, eocd, 22);
+
+            let entries = u16(bytes, eocd + 10);
+            let cdSize = u32(bytes, eocd + 12);
+            let cdOffset = u32(bytes, eocd + 16);
+
+            // A maxed-out field means the real value lives in the ZIP64 locator just before this record.
+            if (entries === 0xFFFF || cdSize === 0xFFFFFFFF || cdOffset === 0xFFFFFFFF) {
+                const locator = eocd - 20;
+                needBytes(bytes, locator, 20);
+                if (u32(bytes, locator) !== 0x07064b50) throw kmzError('kmz-invalid');
+                const zip64Offset = u64(bytes, locator + 8);
+                needBytes(bytes, zip64Offset, 56);
+                if (u32(bytes, zip64Offset) !== 0x06064b50) throw kmzError('kmz-invalid');
+                // +24 is the count on this disk. KMZ is one disk; fall back to the total if a writer left this field empty.
+                const entriesOnDisk = u64(bytes, zip64Offset + 24);
+                entries = entriesOnDisk || u64(bytes, zip64Offset + 32);
+                cdSize = u64(bytes, zip64Offset + 40);
+                cdOffset = u64(bytes, zip64Offset + 48);
+            }
+
+            needBytes(bytes, cdOffset, cdSize);
+            const files = [];
+            let cursor = cdOffset;
+            const cdEnd = cdOffset + cdSize;
+            for (let n = 0; n < entries; n++) {
+                needBytes(bytes, cursor, 46);
+                if (u32(bytes, cursor) !== 0x02014b50) throw kmzError('kmz-invalid');
+                const flags = u16(bytes, cursor + 8);
+                const method = u16(bytes, cursor + 10);
+                const crc = u32(bytes, cursor + 16);
+                let compSize = u32(bytes, cursor + 20);
+                let uncompSize = u32(bytes, cursor + 24);
+                const nameLen = u16(bytes, cursor + 28);
+                const extraLen = u16(bytes, cursor + 30);
+                const commentLen = u16(bytes, cursor + 32);
+                let localOffset = u32(bytes, cursor + 42);
+                const nameStart = cursor + 46;
+                needBytes(bytes, nameStart, nameLen + extraLen + commentLen);
+                if (compSize === 0xFFFFFFFF || uncompSize === 0xFFFFFFFF || localOffset === 0xFFFFFFFF) {
+                    const sizes = zip64Sizes(bytes, nameStart + nameLen, extraLen, compSize, uncompSize, localOffset);
+                    compSize = sizes.compSize;
+                    uncompSize = sizes.uncompSize;
+                    localOffset = sizes.localOffset;
+                }
+                const name = new TextDecoder('utf-8').decode(bytes.subarray(nameStart, nameStart + nameLen)).replace(/\\/g, '/');
+                files.push({ name, flags, method, crc, compSize, uncompSize, localOffset });
+                cursor = nameStart + nameLen + extraLen + commentLen;
+            }
+            if (cursor > cdEnd) throw kmzError('kmz-invalid');
+            return files;
+        }
+
+        // ZIP method 8 is raw DEFLATE (no zlib header). The central directory size is allocated
+        // once; anything past it is a bad size, not a second buffer to grow into.
+        async function inflateRaw(data, expectedSize) {
+            if (typeof DecompressionStream !== 'function') throw kmzError('kmz-unsupported');
+            if (expectedSize > MAX_ZIP_ENTRY) throw kmzError('kmz-too-large');
+            let reader;
+            try {
+                let stream;
+                try {
+                    stream = new DecompressionStream('deflate-raw');
+                } catch (error) {
+                    throw kmzError('kmz-unsupported');
+                }
+                reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+                const out = new Uint8Array(expectedSize);
+                let total = 0;
+                for (;;) {
+                    const step = await reader.read();
+                    if (step.done) break;
+                    if (total + step.value.length > expectedSize) throw kmzError('kmz-invalid');
+                    out.set(step.value, total);
+                    total += step.value.length;
+                }
+                if (total !== expectedSize) throw kmzError('kmz-invalid');
+                return out;
+            } catch (error) {
+                if (error && error.code) throw error;
+                // Allocation failures we can catch are "too large". A killed tab never reaches here.
+                if (isAllocationError(error)) throw kmzError('kmz-too-large', error.message);
+                throw kmzError('kmz-invalid');
+            } finally {
+                if (reader) reader.cancel().catch(() => {});
+            }
+        }
+
+        async function readZipEntry(bytes, entry) {
+            if (entry.flags & 0x1) throw kmzError('kmz-unsupported');
+            if (entry.compSize > MAX_ZIP_ENTRY || entry.uncompSize > MAX_ZIP_ENTRY) throw kmzError('kmz-too-large');
+            if (entry.method === 8 && entry.uncompSize > entry.compSize * MAX_DEFLATE_RATIO) throw kmzError('kmz-too-large');
+            const local = entry.localOffset;
+            needBytes(bytes, local, 30);
+            if (u32(bytes, local) !== 0x04034b50) throw kmzError('kmz-invalid');
+            const nameLen = u16(bytes, local + 26);
+            const extraLen = u16(bytes, local + 28);
+            const dataStart = local + 30 + nameLen + extraLen;
+            // Local headers often store zeros and put the real sizes after the data. The central directory is authoritative.
+            needBytes(bytes, dataStart, entry.compSize);
+            const compressed = bytes.subarray(dataStart, dataStart + entry.compSize);
+
+            let raw;
+            if (entry.compSize === 0 || entry.method === 0) {
+                raw = compressed;
+            } else if (entry.method === 8) {
+                raw = await inflateRaw(compressed, entry.uncompSize);
+            } else {
+                throw kmzError('kmz-unsupported');
+            }
+
+            if (raw.length !== entry.uncompSize || (entry.crc !== 0 && crc32(raw) !== entry.crc)) {
+                throw kmzError('kmz-invalid');
+            }
+            return raw;
+        }
+
+        function isKmlPath(name) {
+            if (!name || name.endsWith('/')) return false;
+            const parts = name.split('/');
+            if (parts.some(part => {
+                const lower = part.toLowerCase();
+                return lower === '__macosx' || lower.startsWith('._');
+            })) return false;
+            return parts[parts.length - 1].toLowerCase().endsWith('.kml');
+        }
+
+        // doc.kml at the archive root is the KMZ main document; keep it ahead of linked files.
+        function kmlPriority(name) {
+            const parts = name.split('/');
+            const base = parts[parts.length - 1].toLowerCase();
+            const depth = parts.length - 1;
+            if (base === 'doc.kml') return depth === 0 ? 0 : 1;
+            return depth === 0 ? 2 : 3;
+        }
+
+        function decodeXml(bytes) {
+            let encoding = 'utf-8';
+            if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+                encoding = 'utf-16le';
+            } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+                encoding = 'utf-16be';
+            } else {
+                const headLen = Math.min(bytes.length, 240);
+                let head = '';
+                for (let i = 0; i < headLen; i++) {
+                    if (bytes[i] === 0) {
+                        encoding = (i % 2 === 0) ? 'utf-16be' : 'utf-16le';
+                        break;
+                    }
+                    head += String.fromCharCode(bytes[i]);
+                }
+                if (encoding === 'utf-8') {
+                    const declared = head.match(/encoding\s*=\s*["']([^"']+)["']/i);
+                    if (declared) encoding = declared[1].trim().toLowerCase();
+                }
+            }
+            const aliases = {
+                'utf8': 'utf-8',
+                'utf16': 'utf-16le',
+                'utf-16': 'utf-16le',
+                'latin1': 'windows-1252',
+                'iso-8859-1': 'windows-1252',
+                'iso8859-1': 'windows-1252',
+                'cp1252': 'windows-1252'
             };
-            reader.readAsText(file);
+            try {
+                return new TextDecoder(aliases[encoding] || encoding).decode(bytes).replace(/^\uFEFF/, '');
+            } catch (error) {
+                return new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF/, '');
+            }
+        }
+
+        async function kmlTextsFromKmz(bytes) {
+            const entries = readCentralDirectory(bytes).filter(entry => isKmlPath(entry.name));
+            if (entries.length === 0) throw kmzError('kmz-no-kml');
+            // Stable sort: main document first, then the order the archive already uses.
+            entries.sort((a, b) => kmlPriority(a.name) - kmlPriority(b.name));
+            // One entry is already capped. The sum is capped too, so many large members cannot add up past it.
+            let budget = MAX_ZIP_ENTRY;
+            const texts = [];
+            for (const entry of entries) {
+                if (entry.uncompSize > budget) throw kmzError('kmz-too-large');
+                budget -= entry.uncompSize;
+                texts.push(decodeXml(await readZipEntry(bytes, entry)));
+            }
+            return texts;
         }
 
         function parseKML(kmlContent) {
+            const texts = Array.isArray(kmlContent) ? kmlContent : [kmlContent];
+            const features = featuresFromKmlTexts(texts);
+            if (features.length === 0) {
+                const currentLang = document.getElementById('languageSelect').value;
+                resetForm();
+                alert(translations[currentLang]?.noValidFeaturesFound || 'No valid features found in the file.');
+                return;
+            }
+            window.parsedFeatures = features;
+            showProcessingView();
+        }
+
+        // Every KML in the archive can hold plots. The same placemark stored twice is listed once.
+        function featuresFromKmlTexts(texts) {
+            const seen = new Set();
+            const features = [];
+            for (const text of texts) {
+                for (const feature of featuresFromKml(text)) {
+                    const key = feature.name + '\n' + JSON.stringify(feature.geometry);
+                    if (seen.has(key)) continue;
+                    seen.add(key);
+                    features.push(feature);
+                }
+            }
+            return features;
+        }
+
+        function featuresFromKml(kmlContent) {
             const parser = new DOMParser();
             const xmlDoc = parser.parseFromString(kmlContent, 'text/xml');
-            
             if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
                 const currentLang = document.getElementById('languageSelect').value;
                 throw new Error(translations[currentLang]?.invalidKMLFormat || 'Invalid KML file format');
             }
 
-            window.parsedFeatures = [];
-            
+            const features = [];
             const placemarks = xmlDoc.getElementsByTagName('Placemark');
-            
             for (let i = 0; i < placemarks.length; i++) {
-                const placemark = placemarks[i];
-                const feature = parsePlacemark(placemark);
-                if (feature) {
-                    window.parsedFeatures.push(feature);
-                }
+                const feature = parsePlacemark(placemarks[i]);
+                if (feature) features.push(feature);
             }
-
-            if (window.parsedFeatures.length === 0) {
-                const currentLang = document.getElementById('languageSelect').value;
-                alert(translations[currentLang]?.noValidFeaturesFound || 'No valid features found in the KML file.');
-                return;
-            }
-
-            showProcessingView();
+            return features;
         }
 
         function parsePlacemark(placemark) {
@@ -1166,13 +1556,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 featureDiv.className = 'feature-item';
                 featureDiv.innerHTML = `
                     <div class="feature-header">
-                        <div class="feature-name">${feature.name}</div>
+                        <div class="feature-name"></div>
                         <div class="feature-type type-${feature.geometryType.toLowerCase()}">${getTranslatedGeometryType(feature.geometryType, currentLang)}</div>
                     </div>
                     <div class="feature-fields">
                         <div class="field">
                             <label>${translations[currentLang]?.placeReference || 'Place Reference'}</label>
-                            <input type="text" id="placeRef_${index}" value="${feature.name}" />
+                            <input type="text" id="placeRef_${index}" />
                         </div>
                         <div class="field">
                             <label>${translations[currentLang]?.areaHa || 'Area [ha]'}</label>
@@ -1191,7 +1581,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     </div>
                 `;
                 featuresList.appendChild(featureDiv);
-                
+                // Names come from the file. Set them as text so markup in a placemark cannot run.
+                featureDiv.querySelector('.feature-name').textContent = feature.name;
+                document.getElementById(`placeRef_${index}`).value = feature.name;
+
                                  const areaInput = document.getElementById(`area_${index}`);
                  areaInput.addEventListener('input', () => validateArea(index));
                  

@@ -5,7 +5,7 @@ Browser based tool that convers KML data into EU Deforestation Regulation (EUDR)
 
 * Open the kml.html file in your browser.
 * Select a language from the dropdown at the top.
-* Drag & Drop correctly prepared .kml file into the centre of the page or use the file selector button.
+* Drag & Drop a correctly prepared .kml or .kmz file into the centre of the page or use the file selector button. KMZ is a zipped KML archive and is unpacked locally in the browser.
 * Once loaded, enter additional information like Country (does not get automatically detected), Producer Name and enter size for Point geometries (KML files do not usually store this information)
 * Once complete, press generate GeoJSON and the final file will be donwloaded by your browser and saved into your downloads.
 
