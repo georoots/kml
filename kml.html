@@ -604,7 +604,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     <select id="languageSelect" aria-label="Language selection">
                         <option value="en">English</option>
                         <option value="es">Español</option>
-                    <option value="cs">Čeština</option>
+                        <option value="cs">Čeština</option>
+                        <option value="de">Deutsch</option>
                         <option value="pt">Português</option>
                     </select>
                 </div>
@@ -838,6 +839,45 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 geometryTypePoint: "Bod",
                 geometryTypePolygon: "Polygon",
                 geometryTypeLineString: "Linie",
+            },
+            de: {
+                title: "GeoRoots KML",
+                subtitle: "KML-Dateien für die EU-Entwaldungsverordnung in GeoJSON umwandeln",
+                privacy: "Ihre Datei und deren gesamter Inhalt werden ausschließlich lokal in Ihrem Browser verarbeitet. Es werden keinerlei Daten an GeoRoots oder Dritte gesendet.",
+                license: "Diese Software ist kostenlos und unter der Open-Source-Lizenz GPLv3 veröffentlicht. Den vollständigen Haftungsausschluss finden Sie im Quellcode.",
+                downloadLatest: "Aktuelle Version und weitere Tools unter",
+                dropFile: "KML-Datei per Drag-and-drop hier ablegen",
+                orText: "oder",
+                selectFile: "KML-Datei auswählen",
+                globalSettings: "Allgemeine Einstellungen",
+                countryCodeLabel: "Ländercode (2 Buchstaben, optional)",
+                countryCodePlaceholder: "z. B. BR, CO, US",
+                featuresExtracted: "Extrahierte Geo-Objekte",
+                startOver: "Neu starten",
+                exportGeoJSON: "GeoJSON exportieren",
+                placeReference: "Ortsreferenz",
+                areaHa: "Fläche [ha]",
+                additionalInfo: "Zusatzinformationen",
+                additionalInfoPlaceholder: "Optional (wird ausgelassen, wenn leer)",
+                areaDefaultPlaceholder: "Standardwert 1, wenn leer",
+                pleaseSelectValidKML: "Bitte wählen Sie eine gültige KML-Datei aus.",
+                errorParsingKML: "Fehler beim Lesen der KML-Datei: ",
+                invalidKMLFormat: "Ungültiges KML-Dateiformat",
+                noValidFeaturesFound: "In der KML-Datei wurden keine gültigen Objekte gefunden.",
+                unnamedFeature: "Unbenanntes Geo-Objekt",
+                pleaseFixCountryCodeError: "Bitte korrigieren Sie den Ländercode. Falls angegeben, muss er aus genau 2 Buchstaben bestehen.",
+                pleaseFixAreaValidationErrors: "Bitte vor dem Export alle Flächenfehler beheben.",
+                mustBeExactly2Letters: "Muss aus genau 2 Buchstaben bestehen.",
+                mustBe2Letters: "Muss aus 2 Buchstaben bestehen.",
+                pleaseEnterValidNumber: "Bitte geben Sie eine gültige Zahl ein",
+                areaCannotBeNegative: "Die Fläche darf nicht negativ sein",
+                areasOver4HaMustBePolygons: "Geo-Objekte über 4 ha müssen Polygone sein",
+                producerNameLabel: "Name des Erzeugers",
+                producerNamePlaceholder: "Name des Erzeugers eingeben",
+                individualProducerToggle: "Individuelle Erzeugernamen für jedes Geo-Objekt verwenden",
+                geometryTypePoint: "Punkt",
+                geometryTypePolygon: "Polygon",
+                geometryTypeLineString: "Linienzug",
             }
         };
 
